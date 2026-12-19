@@ -1,0 +1,39 @@
+{
+  "author": "Pradeep Bairwa",
+  "bin": {
+    "claimcheck": "dist/src/cli.js"
+  },
+  "description": "ClaimCheck Bharat \u2014 a multilingual (Hindi / Hinglish / English) claim and citation verifier for GHCI 27, Problem Statement 3: Break the Machine. Paste an AI answer, split it into claims, check every citation and fact in layers, and fix what is wrong. Includes a frozen 120-claim benchmark, Adversary mode, a Hindi/English parity probe, and yt-dlp video transcript checking.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ghci",
+    "fact-checking",
+    "citation-verification",
+    "hallucination",
+    "hindi",
+    "genai"
+  ],
+  "license": "MIT",
+  "main": "dist/src/cli.js",
+  "name": "claimcheck-bharat",
+  "private": false,
+  "scripts": {
+    "benchmark": "node dist/src/cli.js benchmark",
+    "benchmark:round2": "node dist/src/cli.js benchmark-round2",
+    "build": "tsc -p tsconfig.json && node scripts/build-web.js",
+    "collect": "node dist/src/cli.js collect",
+    "dev": "tsc -p tsconfig.json --watch",
+    "start": "node dist/src/server.js",
+    "test": "node --test \"dist/tests/*.test.js\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify": "node dist/src/cli.js verify"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
